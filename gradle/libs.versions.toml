@@ -1,37 +1,37 @@
 [versions]
 agp = "8.11.2"
-kotlin = "2.2.20"
+kotlin = "2.3.20"
 dokka = "1.9.20"
 android-minSdk = "24"
 android-compileSdk = "36"
 android-targetSdk = "36"
-compose-multiplatform = "1.8.2"
+compose-multiplatform = "1.9.0"
 vanniktechMavenPublish = "0.34.0"
 uuid = "0.8.4"
 
 # AndroidX
-androidx-activity = "1.12.0"
-androidx-lifecycle = "2.9.6"
-androidx-navigation = "2.9.1"
+androidx-activity = "1.13.0"
+androidx-lifecycle = "2.10.0"
+androidx-navigation = "2.9.2"
 
 # Kotlinx
-kotlinx-serialization = "1.9.0"
-kotlinx-coroutines = "1.9.0"
+kotlinx-serialization = "1.10.0"
+kotlinx-coroutines = "1.10.2"
 
 # DI
-koin = "4.1.0-Beta5"
+koin = "4.1.1"
 
 # MVI
-orbit = "10.0.0"
+orbit = "11.0.0"
 
 # Logging
 napier = "2.7.1"
 
 # Image loading
-coil = "3.0.4"
+coil = "3.4.0"
 
 # Networking
-ktor = "3.0.3"
+ktor = "3.4.1"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
