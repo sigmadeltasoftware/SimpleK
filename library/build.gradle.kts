@@ -98,6 +98,25 @@ android {
     }
 }
 
+// GitHub Packages target — `./gradlew :library:publishAllPublicationsToGitHubPackagesRepository`.
+// Auth comes from gpr.user/gpr.key in ~/.gradle/gradle.properties (token
+// scope: write:packages) or the GITHUB_ACTOR/GITHUB_TOKEN env vars when
+// running in CI.
+publishing {
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/sigmadeltasoftware/SimpleK")
+            credentials {
+                username = (project.findProperty("gpr.user") as String?)
+                    ?: System.getenv("GITHUB_ACTOR") ?: ""
+                password = (project.findProperty("gpr.key") as String?)
+                    ?: System.getenv("GITHUB_TOKEN") ?: ""
+            }
+        }
+    }
+}
+
 mavenPublishing {
     // Publish to Maven Central: ./gradlew :library:publishToMavenCentral
     publishToMavenCentral()
