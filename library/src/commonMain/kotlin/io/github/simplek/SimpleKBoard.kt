@@ -1238,7 +1238,13 @@ private fun <T : SimpleKItem> SimpleKColumnContent(
             }
             .shadow(2.dp, columnShape)
             .background(
-                config.boardTheme.columnBackground.copy(alpha = 1f - columnBackgroundAlpha * 0.5f),
+                // Multiply (don't overwrite) the theme alpha so callers can
+                // dial column transparency below 0.5 — needed for glass-style
+                // boards rendered over a custom backdrop.
+                config.boardTheme.columnBackground.copy(
+                    alpha = config.boardTheme.columnBackground.alpha *
+                        (1f - columnBackgroundAlpha * 0.5f)
+                ),
                 columnShape
             )
             .background(
