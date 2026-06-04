@@ -12,7 +12,7 @@ plugins {
 
 // SigmaDelta publishing configuration
 group = "be.sigmadelta.simplek"
-val libraryVersion = "1.0.0"
+val libraryVersion = "1.0.1"
 val kotlinVersion = libs.versions.kotlin.get()
 version = "$libraryVersion-$kotlinVersion"
 

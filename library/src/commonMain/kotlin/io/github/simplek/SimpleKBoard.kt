@@ -1236,13 +1236,20 @@ private fun <T : SimpleKItem> SimpleKColumnContent(
                 contentDescription = "Column: ${column.title}"
                 stateDescription = columnStateDescription
             }
-            // Shadow scales with the theme's column alpha so glass-style
-            // boards (very translucent columns) don't get a hard 2dp drop
-            // shadow that reads like a second glass layer.
-            .shadow(
-                elevation = (2.dp * config.boardTheme.columnBackground.alpha)
-                    .coerceAtLeast(0.dp),
-                shape = columnShape,
+            // A drop shadow on a translucent ("glass") column bleeds through
+            // the near-transparent fill: the shadow's edge vignette reads as a
+            // faint inner outline, i.e. a second, smaller column nested inside
+            // the real one. Scaling the elevation by alpha (the old approach)
+            // wasn't enough — at very low alpha the fill is too faint to hide
+            // even a sub-dp shadow. So only elevate mostly-opaque columns;
+            // glass columns are clipped to the shape and render as one clean
+            // layer with no shadow.
+            .then(
+                if (config.boardTheme.columnBackground.alpha >= 0.5f) {
+                    Modifier.shadow(elevation = 2.dp, shape = columnShape)
+                } else {
+                    Modifier.clip(columnShape)
+                },
             )
             .background(
                 // Multiply (don't overwrite) the theme alpha so callers can

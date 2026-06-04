@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-06-04
+
+### Fixed
+
+- **Glass columns no longer render a doubled inner outline.** A column's drop
+  shadow bled through a translucent `columnBackground`, so the shadow's edge
+  vignette read as a second, smaller column nested inside the real one. The
+  elevation shadow is now applied only to mostly-opaque columns
+  (`columnBackground.alpha >= 0.5`); translucent "glass" columns are clipped to
+  the column shape with no shadow and render as a single clean layer.
+
 ## [0.1.0] - 2025-01-20
 
 ### Added
